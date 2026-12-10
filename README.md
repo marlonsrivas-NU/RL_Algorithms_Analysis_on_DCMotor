@@ -109,32 +109,6 @@ Four scenarios were used to compare the RL controllers with conventional fixed-g
 
 Performance was evaluated using **Mean Squared Error (MSE)** and **Mean Absolute Error (MAE)**, along with visual inspection of position tracking and gain-selection behavior.
 
-## Key Findings
-
-- Both Q-learning and SARSA learned policies capable of controlling the simulated motor under different operating conditions.
-- The reward function incorporating tracking progress generally achieved lower tracking errors than negative MSE alone.
-- Neither Q-learning nor SARSA consistently outperformed the other across all evaluation scenarios.
-- Fixed proportional-gain controllers with adaptive derivative gains generally exhibited smoother responses.
-- Coordinated adaptive controllers could improve tracking under certain disturbances but sometimes introduced additional oscillations.
-- Conventional fixed-gain P and PD controllers remained competitive and frequently achieved lower tracking errors.
-
-An important limitation was that the reward functions penalized position error but did not explicitly discourage frequent changes in controller gains.
-
-## Limitations and Future Work
-
-The current implementation uses tabular reinforcement learning, requiring continuous motor observations to be discretized into finite state spaces.
-
-Possible improvements include:
-
-- Adding penalties for excessive gain switching.
-- Including additional controller information in the RL state representation.
-- Investigating alternative state discretization strategies.
-- Exploring continuous-state and continuous-action RL algorithms.
-- Evaluating learned policies on different motor models.
-- Investigating transfer from simulation to more realistic robotic systems.
-
-**Current scope:** The reported RL experiments were performed in simulation. The project does not demonstrate validated transfer to a physical motor.
-
 ## Tools and Technologies
 
 - Python
